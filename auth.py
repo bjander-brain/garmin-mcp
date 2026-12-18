@@ -26,7 +26,7 @@ MAX_FORM_BYTES = 4096
 def headers(return_to: str = "") -> dict[str, str]:
     """Security headers. Chromium applies form-action to the redirect that follows a form post too, so the
     page holding the form has to name the origin that Allow and Deny send the browser back to."""
-    form_targets = f"'self' {return_to}".strip()
+    form_targets = f"'self' {return_to} https://gemini.google.com https://*.google.com https://*.googleusercontent.com".strip()
     return {
         "Cache-Control": "no-store",
         "Referrer-Policy": "no-referrer",
