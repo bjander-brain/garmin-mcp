@@ -45,10 +45,20 @@ MAX_PENDING_PER_CLIENT = 2  # room for a retry while the first tab is still open
 
 
 def redirect_allowed(uri: str) -> bool:
-    """Claude's hosted callback, or Claude Code's loopback callback on any port. Nothing else."""
+    """Allow Claude, Gemini, or loopback callbacks."""
     if uri == CLAUDE_CALLBACK:
         return True
     parts = urlsplit(uri)
+    if (
+        parts.scheme == "https"
+        and parts.username is None
+        and parts.hostname in (
+            "oauth-redirect.googleusercontent.com",
+            "oauth-redirect-sandbox.googleusercontent.com",
+            "gemini.google.com",
+        )
+    ):
+        return True
     return (
         parts.scheme == "http"
         and parts.hostname in ("localhost", "127.0.0.1")
